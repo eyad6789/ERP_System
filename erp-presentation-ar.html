@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منظومة إدارة المؤسسة المتكاملة — نظرة عامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* Anthropic-inspired warm palette */
+    --bg:#F4F2EB;
+    --bg-2:#EFEBE0;
+    --paper:#FBFAF5;
+    --paper-2:#F7F4EC;
+    --ink:#1B1A16;
+    --ink-2:#3C3A33;
+    --ink-3:#6B675C;
+    --ink-4:#928D80;
+    --line:#E4DECF;
+    --line-2:#D8D1BE;
+    --clay:#C4674B;        /* book-cloth coral */
+    --clay-deep:#A14B32;
+    --clay-soft:#E7C3B4;
+    --ochre:#C79A4E;
+    --ochre-soft:#EBD9B0;
+    --sage:#7C8A6A;
+    --slate:#5E7C8C;
+    --slate-soft:#BFD0D6;
+    --taupe:#B3A793;
+    --shadow:0 1px 2px rgba(40,34,24,.04), 0 8px 28px -12px rgba(60,48,28,.16);
+    --shadow-lg:0 2px 6px rgba(40,34,24,.05), 0 24px 60px -24px rgba(60,48,28,.28);
+    --radius:18px;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(196,103,75,.045), transparent 38%),
+      radial-gradient(circle at 88% 22%, rgba(94,124,140,.045), transparent 40%);
+  }
+  ::selection{background:var(--clay-soft);color:var(--ink)}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{padding:84px 0}
+  .narrow{max-width:760px}
+
+  /* ---------- Type ---------- */
+  h1,h2,h3{font-family:"Amiri",serif;font-weight:700;line-height:1.25;letter-spacing:0}
+  h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:0 0 .3em}
+  h2{font-size:clamp(2rem,4.2vw,3rem);margin:0 0 .35em;color:var(--ink)}
+  h3{font-size:1.45rem;margin:0 0 .4em}
+  p{margin:0 0 1.1em;color:var(--ink-2);font-size:1.075rem}
+  .lead{font-size:1.22rem;color:var(--ink-2);line-height:1.9}
+  strong{font-weight:600;color:var(--ink)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-size:.82rem;font-weight:600;letter-spacing:.04em;
+    color:var(--clay-deep);text-transform:none;margin:0 0 1.1em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--clay);display:inline-block}
+  .muted{color:var(--ink-3)}
+  .accent{color:var(--clay-deep)}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(244,242,235,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .row{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:1rem}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--clay),var(--clay-deep));
+    display:grid;place-items:center;color:#fff;font-family:"Amiri",serif;font-weight:700;
+    box-shadow:0 4px 12px -4px rgba(161,75,50,.6);
+  }
+  .topnav{display:flex;gap:6px}
+  .topnav a{
+    color:var(--ink-3);text-decoration:none;font-size:.92rem;font-weight:500;
+    padding:7px 13px;border-radius:9px;transition:.18s;
+  }
+  .topnav a:hover{color:var(--ink);background:var(--paper-2)}
+  @media(max-width:760px){.topnav{display:none}}
+  .progress{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--clay),var(--ochre));width:0;z-index:60;transition:width .1s linear}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero .tag{
+    display:inline-block;padding:6px 15px;border:1px solid var(--line-2);
+    border-radius:999px;background:var(--paper);color:var(--ink-3);
+    font-size:.85rem;font-weight:500;margin-bottom:28px;
+  }
+  .hero h1 span{color:var(--clay-deep)}
+  .hero .lead{max-width:680px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+    background:var(--paper);border:1px solid var(--line);font-size:.92rem;font-weight:500;color:var(--ink-2);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%}
+  .scrollhint{margin-top:46px;color:var(--ink-4);font-size:.9rem;display:flex;align-items:center;gap:10px}
+  .scrollhint .arrow{animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+    background:var(--paper-2);border:1px solid var(--line);font-size:1.4rem;
+  }
+  .card h3{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:1.18rem}
+  .card p{font-size:1rem;margin:0;color:var(--ink-3)}
+
+  .panel{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px;box-shadow:var(--shadow);
+  }
+  .soft-panel{background:var(--paper-2);border:1px solid var(--line)}
+
+  /* ---------- Before/After ---------- */
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+  @media(max-width:820px){.ba{grid-template-columns:1fr}}
+  .stage{
+    position:relative;height:300px;border-radius:16px;overflow:hidden;
+    background:var(--paper-2);border:1px solid var(--line);
+  }
+  .stage .cap{position:absolute;top:14px;right:16px;font-size:.85rem;font-weight:600;color:var(--ink-3);z-index:3}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .node{
+    position:absolute;transform:translate(50%,-50%);
+    background:var(--paper);border:1px solid var(--line-2);border-radius:10px;
+    padding:7px 12px;font-size:.82rem;font-weight:600;color:var(--ink-2);white-space:nowrap;z-index:2;
+    box-shadow:0 4px 10px -6px rgba(60,48,28,.4);
+  }
+  .node.core{
+    background:linear-gradient(150deg,var(--clay),var(--clay-deep));color:#fff;border:none;
+    padding:13px 18px;font-size:.95rem;box-shadow:0 8px 20px -6px rgba(161,75,50,.6);
+  }
+  .ba-arrow{display:grid;place-items:center;color:var(--clay);font-size:2rem}
+  @media(max-width:820px){.ba-arrow{transform:rotate(90deg)}}
+
+  /* ---------- Stat band ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{padding:30px 24px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat:nth-child(4n){border-left:none}
+  .stat .num{font-family:"Amiri",serif;font-weight:700;font-size:2.7rem;line-height:1;color:var(--clay-deep);letter-spacing:0}
+  .stat .lbl{margin-top:9px;font-size:.95rem;color:var(--ink-3);font-weight:500}
+
+  /* ---------- Security pyramid ---------- */
+  .secwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.secwrap{grid-template-columns:1fr}}
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0}
+  .tier{
+    color:#fff;text-align:center;padding:13px 10px;border-radius:6px;font-weight:600;font-size:.95rem;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;position:relative;
+  }
+  .tier small{font-weight:400;font-size:.78rem;opacity:.92}
+  .tier.t4{width:42%;background:linear-gradient(135deg,#9A4A38,#7E382A)}
+  .tier.t3{width:62%;background:linear-gradient(135deg,#C4674B,#A8543A)}
+  .tier.t2{width:82%;background:linear-gradient(135deg,#C79A4E,#B0822F)}
+  .tier.t1{width:100%;background:linear-gradient(135deg,#5E7C8C,#4D6776)}
+  .layer-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+  .layer-list li{display:flex;gap:14px;align-items:flex-start}
+  .layer-list .b{
+    flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--paper-2);border:1px solid var(--line);font-size:1.15rem;
+  }
+  .layer-list h4{margin:0 0 2px;font-size:1.02rem;font-weight:600;color:var(--ink)}
+  .layer-list p{margin:0;font-size:.95rem;color:var(--ink-3)}
+
+  /* ---------- Glossary table ---------- */
+  table.gloss{width:100%;border-collapse:collapse;background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  table.gloss th,table.gloss td{padding:15px 20px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  table.gloss th{background:var(--paper-2);font-weight:600;color:var(--ink);font-size:.95rem}
+  table.gloss td:first-child{font-weight:600;color:var(--clay-deep);white-space:nowrap;width:1%}
+  table.gloss td{color:var(--ink-3);font-size:.98rem}
+  table.gloss tr:last-child td{border-bottom:none}
+
+  /* ---------- Module tree ---------- */
+  .treetop{display:flex;flex-direction:column;align-items:center;margin-bottom:8px}
+  .root-node{
+    background:linear-gradient(150deg,var(--clay),var(--clay-deep));color:#fff;
+    padding:14px 30px;border-radius:14px;font-weight:700;font-size:1.15rem;
+    box-shadow:0 10px 24px -8px rgba(161,75,50,.55);font-family:"Amiri",serif;
+  }
+  .branch-line{width:2px;height:30px;background:var(--line-2)}
+  .deptgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:960px){.deptgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.deptgrid{grid-template-columns:1fr}}
+  .dept{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;
+    box-shadow:var(--shadow);position:relative;transition:.22s;
+  }
+  .dept:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .dept::before{content:"";position:absolute;top:-1px;right:18px;left:18px;height:3px;border-radius:0 0 3px 3px}
+  .dept.c1::before{background:var(--clay)} .dept.c2::before{background:var(--ochre)}
+  .dept.c3::before{background:var(--sage)} .dept.c4::before{background:var(--slate)}
+  .dept.c5::before{background:var(--clay-deep)} .dept.c6::before{background:var(--taupe)}
+  .dept.c7::before{background:#9A4A38} .dept.c8::before{background:#4D6776}
+  .dept .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .dept .dh h4{margin:0;font-size:1.05rem;font-weight:700;color:var(--ink)}
+  .dept .dh .cnt{font-size:.78rem;font-weight:600;color:var(--ink-4);background:var(--paper-2);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:.82rem;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+
+  /* ---------- Coverage bars / donut ---------- */
+  .covgrid{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:center}
+  @media(max-width:860px){.covgrid{grid-template-columns:1fr}}
+  .bar{margin-bottom:17px}
+  .bar .top{display:flex;justify-content:space-between;font-size:.96rem;margin-bottom:7px}
+  .bar .top b{font-weight:600;color:var(--ink)}
+  .bar .top span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .track{height:11px;background:var(--bg-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .fill{height:100%;border-radius:999px}
+  .donutwrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .donut-cap{margin-top:6px;font-size:.95rem;color:var(--ink-3);max-width:240px}
+
+  /* ---------- Remaining / honesty ---------- */
+  .remain{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-bottom:1px dashed var(--line-2)}
+  .remain:last-child{border-bottom:none}
+  .remain .k{flex:0 0 auto;width:26px;height:26px;border-radius:7px;background:var(--ochre-soft);color:var(--clay-deep);display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:3px}
+  .remain b{font-weight:600;color:var(--ink)}
+  .remain span{color:var(--ink-3);font-size:.96rem}
+
+  /* ---------- Maturity ladder ---------- */
+  .ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end}
+  @media(max-width:820px){.ladder{grid-template-columns:1fr;align-items:stretch}}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px;
+    box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:7px;
+  }
+  .step .lv{font-family:"Amiri",serif;font-weight:700;font-size:1.6rem;color:var(--ink-4)}
+  .step h4{margin:0;font-size:1rem;font-weight:700}
+  .step p{margin:0;font-size:.88rem;color:var(--ink-3)}
+  @media(min-width:821px){
+    .ladder .step:nth-child(1){margin-bottom:0}
+    .ladder .step:nth-child(2){margin-bottom:26px}
+    .ladder .step:nth-child(3){margin-bottom:52px}
+    .ladder .step:nth-child(4){margin-bottom:78px}
+    .ladder .step:nth-child(5){margin-bottom:104px}
+  }
+  .step.here{border-color:var(--clay);background:linear-gradient(180deg,#FBF0EA,var(--paper))}
+  .step.here .lv{color:var(--clay-deep)}
+  .step .badge{
+    position:absolute;top:-13px;right:14px;background:var(--clay);color:#fff;
+    font-size:.74rem;font-weight:700;padding:3px 11px;border-radius:999px;box-shadow:var(--shadow);
+  }
+
+  /* ---------- Callout ---------- */
+  .callout{
+    border-right:3px solid var(--clay);background:var(--paper-2);
+    border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0;
+  }
+  .callout p{margin:0;color:var(--ink-2)}
+
+  /* ---------- Closing ---------- */
+  .closing{background:linear-gradient(165deg,#241F1A,#15120E);color:#EDE7DA;border-radius:26px;padding:64px 48px;position:relative;overflow:hidden}
+  .closing::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(196,103,75,.22),transparent 45%)}
+  .closing h2{color:#fff;position:relative}
+  .closing p{color:#CFC7B6;position:relative;font-size:1.12rem}
+  .closing .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;position:relative}
+  @media(max-width:760px){.closing .pts{grid-template-columns:1fr}}
+  .closing .pt{border-top:2px solid rgba(196,103,75,.55);padding-top:14px}
+  .closing .pt b{display:block;font-family:"Amiri",serif;font-size:1.3rem;color:#fff;margin-bottom:4px}
+  .closing .pt span{color:#BFB6A4;font-size:.96rem}
+
+  footer{text-align:center;padding:46px 0 60px;color:var(--ink-4);font-size:.9rem}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:1;transform:none}
+  .section-head{margin-bottom:46px}
+
+  hr.div{border:none;border-top:1px solid var(--line);margin:0}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap row">
+    <div class="brand"><span class="mark">م</span> منظومة إدارة المؤسسة</div>
+    <nav class="topnav">
+      <a href="#what">ما هو النظام</a>
+      <a href="#does">ماذا يفعل</a>
+      <a href="#security">الأمان</a>
+      <a href="#built">ما أنجزناه</a>
+      <a href="#coverage">التغطية</a>
+      <a href="#ideal">النظام المثالي</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">نظرة عامة تنفيذية · لمحة شاملة في دقائق</span>
+    <h1>نظامٌ واحد<br>يُدير <span>المؤسسة بأكملها</span></h1>
+    <p class="lead">
+      هذه الوثيقة تشرح — بلغةٍ بسيطة وخالية من التعقيد التقني — ما هو نظام إدارة موارد المؤسسة،
+      وكيف يربط جميع الأقسام في مكانٍ واحدٍ آمن، وما الذي أنجزناه فعليًا، وأين نقف اليوم
+      مقارنةً بالنظام المثالي. اقرأها بالتمرير، وستكوّن صورة كاملة.
+    </p>
+    <div class="hero-meta">
+      <span class="pill"><span class="dot" style="background:var(--clay)"></span> ‎50+ صفحة وظيفية متخصّصة</span>
+      <span class="pill"><span class="dot" style="background:var(--ochre)"></span> أمان بمعايير حكومية</span>
+      <span class="pill"><span class="dot" style="background:var(--sage)"></span> ثنائي اللغة (عربي / إنجليزي)</span>
+      <span class="pill"><span class="dot" style="background:var(--slate)"></span> يعمل ومُشغّل فعليًا</span>
+    </div>
+    <div class="scrollhint"><span class="arrow">↓</span> مرّر للأسفل لاستكشاف الفكرة كاملة</div>
+  </div>
+</header>
+
+<!-- WHAT IS ERP -->
+<section id="what">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">البداية من الأساس</div>
+      <h2>ما هو نظام «إدارة موارد المؤسسة»؟</h2>
+      <p class="lead">
+        تخيّل مؤسسةً كبيرة: قسمٌ للموظفين، وآخر للمال، وثالث للعمليات، ورابع للمستودعات والأصول…
+        كلّ قسمٍ يحتفظ بمعلوماته في ملفّاته وجداوله الخاصة. النتيجة الحتمية: معلوماتٌ مُكرّرة،
+        وأرقامٌ متضاربة، وصعوبةٌ في جمع الصورة كاملةً لاتخاذ قرار.
+      </p>
+    </div>
+
+    <div class="narrow reveal" style="margin-bottom:46px">
+      <p>
+        <strong>نظام ERP</strong> — وهو اختصار لعبارة «تخطيط موارد المؤسسة»
+        (<span dir="ltr">Enterprise Resource Planning</span>) — هو نظامٌ واحدٌ يجمع كلّ هذه الأقسام
+        في <strong>قاعدة معلوماتٍ موحّدة</strong>. فيتحدّث الجميع باللغة نفسها، ويرون الأرقام نفسها،
+        في اللحظة نفسها. باختصار: إنه <strong>الجهاز العصبي المركزي للمؤسسة</strong> — كل قرارٍ وكل
+        معاملةٍ تمرّ من خلاله، فيُصبح لديك مصدرٌ واحدٌ للحقيقة بدلًا من عشرات الجزر المنعزلة.
+      </p>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="ba reveal">
+      <div class="stage">
+        <span class="cap">قبل: أقسامٌ منعزلة</span>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+          <g stroke="#CDBFA4" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8" fill="none">
+            <path d="M70 90 L300 70"/><path d="M90 200 L320 150"/><path d="M120 110 L110 220"/>
+            <path d="M300 70 L320 150"/><path d="M70 90 L120 110"/><path d="M200 240 L300 70"/>
+          </g>
+        </svg>
+        <div class="node" style="right:18%;top:30%">الموظفون</div>
+        <div class="node" style="right:75%;top:23%">المالية</div>
+        <div class="node" style="right:30%;top:73%">العمليات</div>
+        <div class="node" style="right:78%;top:67%">المستودعات</div>
+        <div class="node" style="right:50%;top:80%">الوثائق</div>
+      </div>
+
+      <div class="ba-arrow">←</div>
+
+      <div class="stage">
+        <span class="cap">بعد: نظامٌ موحّد</span>
+        <svg viewBox="0 0 400 300">
+          <g stroke="#C4674B" stroke-width="1.6" opacity=".55" fill="none">
+            <path d="M200 150 L80 70"/><path d="M200 150 L330 80"/><path d="M200 150 L60 210"/>
+            <path d="M200 150 L340 215"/><path d="M200 150 L200 255"/>
+          </g>
+        </svg>
+        <div class="node core" style="right:50%;top:50%">النظام المركزي</div>
+        <div class="node" style="right:20%;top:23%">الموظفون</div>
+        <div class="node" style="right:82%;top:27%">المالية</div>
+        <div class="node" style="right:15%;top:70%">العمليات</div>
+        <div class="node" style="right:85%;top:72%">المستودعات</div>
+        <div class="node" style="right:50%;top:85%">الوثائق</div>
+      </div>
+    </div>
+    <p class="muted reveal" style="text-align:center;margin-top:20px;font-size:.95rem">
+      من فوضى البيانات المتفرّقة (يسار) إلى مركزٍ واحدٍ مترابط تتدفّق إليه ومنه كل المعلومات (يمين).
+    </p>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- WHAT IT DOES -->
+<section id="does">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">الوظيفة الجوهرية</div>
+      <h2>ماذا يفعل النظام؟</h2>
+      <p class="lead">
+        مهما تعدّدت الأقسام والشاشات، فإن أي نظام ERP ناضج يقوم على أربع وظائف أساسية —
+        وكلّها مبنيّةٌ في نظامنا:
+      </p>
+    </div>
+
+    <div class="grid g4 reveal">
+      <div class="card">
+        <div class="ico">🔗</div>
+        <h3>يُوحّد المعلومات</h3>
+        <p>مصدرٌ واحدٌ للحقيقة: كل قسمٍ يكتب ويقرأ من القاعدة نفسها، فتختفي الأرقام المتضاربة والنسخ المكرّرة.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚙️</div>
+        <h3>يُؤتمت العمليات</h3>
+        <p>المعاملات والموافقات وسير العمل تجري آليًا بدل العمل اليدوي — أسرع، وأقلّ عُرضةً للخطأ البشري.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3>يكشف الصورة لحظيًا</h3>
+        <p>لوحات مؤشّراتٍ حيّة تُظهر حالة المؤسسة الآن: الأداء، المالية، المخاطر، التنبيهات — دون انتظار تقارير.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🛡️</div>
+        <h3>يضبط ويُؤمّن</h3>
+        <p>كلّ مستخدمٍ يرى ما يحقّ له فقط، وكلّ إجراءٍ يُسجَّل. الرقابة والصلاحيات مدمجةٌ في صميم النظام.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:52px">
+      <div class="section-head narrow">
+        <div class="eyebrow">لماذا يهمّ هذا لصاحب القرار</div>
+        <h2>القيمة على مستوى الإدارة</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="ico">⚡</div><h3>قراراتٌ أسرع وأدقّ</h3><p>معلومةٌ موثوقةٌ بين يديك في ثوانٍ بدل أيامٍ من جمع الجداول من الأقسام.</p></div>
+        <div class="card"><div class="ico">💰</div><h3>خفض التكاليف والهدر</h3><p>الأتمتة وتوحيد البيانات يقلّلان الازدواجية والأخطاء والوقت الضائع.</p></div>
+        <div class="card"><div class="ico">🔍</div><h3>شفافيةٌ ومساءلة</h3><p>سجلٌّ كاملٌ لمن فعل ماذا ومتى — أساسٌ للحوكمة والثقة والتدقيق.</p></div>
+        <div class="card"><div class="ico">📐</div><h3>امتثالٌ منظّم</h3><p>السياسات والتصنيفات الأمنية مفروضةٌ بالنظام، لا متروكةٌ للاجتهاد الفردي.</p></div>
+        <div class="card"><div class="ico">📈</div><h3>قابليةٌ للتوسّع</h3><p>كلّ قسمٍ أو وحدةٍ جديدة تُضاف فوق الأساس نفسه دون إعادة بناء.</p></div>
+        <div class="card"><div class="ico">🌐</div><h3>سيادةٌ على البيانات</h3><p>النظام مصمَّمٌ للعمل داخليًا وبالكامل تحت سيطرة المؤسسة، عربيًّا بالكامل.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- GLOSSARY -->
+<section>
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">قاموسٌ مبسّط</div>
+      <h2>مصطلحاتٌ ستصادفها — بلا تعقيد</h2>
+      <p class="lead">قبل الحديث عن الأمان والتفاصيل، إليك أبرز المصطلحات التقنية مشروحةً بكلماتٍ يومية:</p>
+    </div>
+    <div class="reveal">
+      <table class="gloss">
+        <thead><tr><th>المصطلح</th><th>المعنى ببساطة</th></tr></thead>
+        <tbody>
+          <tr><td>ERP</td><td>«تخطيط موارد المؤسسة» — النظام الواحد الذي يجمع كل الأقسام في مكانٍ واحد.</td></tr>
+          <tr><td>الصلاحيات (RBAC)</td><td>تحديد ما يُسمح لكل موظفٍ برؤيته وفعله بحسب دوره الوظيفي — لا أحد يرى كل شيء افتراضيًا.</td></tr>
+          <tr><td>التصنيف الأمني</td><td>درجة سرّية المعلومة (من «عام» إلى «سري للغاية»). كل مستخدمٍ له سقفٌ لا يتجاوزه.</td></tr>
+          <tr><td>سجل التدقيق</td><td>دفترٌ إلكترونيٌّ يسجّل كل إجراءٍ ولا يمكن تعديله أو محوه — كصندوقٍ أسود للمؤسسة.</td></tr>
+          <tr><td>الخادم مقابل الواجهة</td><td>«الواجهة» ما تراه على الشاشة؛ «الخادم» العقل المحمي خلفها. الأمان يُفرض في الخادم، لا بإخفاء الزرّ فقط.</td></tr>
+          <tr><td>التشفير</td><td>تحويل البيانات إلى صيغةٍ غير مقروءةٍ لمن لا يملك المفتاح — لحمايتها أثناء النقل والتخزين.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- SECURITY -->
+<section id="security" style="background:linear-gradient(180deg,transparent,rgba(196,103,75,.04),transparent)">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">الأمان أولًا — لا لاحقًا</div>
+      <h2>كيف نحمي المعلومة؟</h2>
+      <p class="lead">
+        صُمّم هذا النظام منذ سطره الأول على قاعدة «الأمان أولًا». الحماية ليست ميزةً أُضيفت في النهاية،
+        بل أساسٌ يقوم عليه كل شيء. وفيما يلي ركائزها — مشروحةً ببساطة.
+      </p>
+    </div>
+
+    <div class="secwrap reveal">
+      <div>
+        <div class="pyramid">
+          <div class="tier t4">المستوى ٤ — سري للغاية<small>أعلى درجات الحماية، لأضيق نطاق</small></div>
+          <div class="tier t3">المستوى ٣ — سري<small>معلوماتٌ حسّاسة لفئةٍ محدودة</small></div>
+          <div class="tier t2">المستوى ٢ — مقيّد<small>متاحٌ ضمن نطاق العمل</small></div>
+          <div class="tier t1">المستوى ١ — عام<small>متاحٌ لكل المخوّلين بالدخول</small></div>
+        </div>
+        <p class="muted" style="text-align:center;margin-top:18px;font-size:.93rem">
+          هرم التصنيف الأمني: كل مستخدمٍ له «سقف» لا يرى فوقه. النظام يُخفي — بل يحجب من الأساس — أي معلومةٍ تتجاوز صلاحيته.
+        </p>
+      </div>
+
+      <div>
+        <ul class="layer-list">
+          <li>
+            <span class="b">🎫</span>
+            <div><h4>صلاحيات حسب الدور</h4><p>كل موظفٍ يرى ويفعل ما يخصّ دوره فقط — لا وصول مفتوحًا لأحد.</p></div>
+          </li>
+          <li>
+            <span class="b">🏷️</span>
+            <div><h4>تصنيفٌ أمنيٌّ من ٤ مستويات</h4><p>المعلومة الأعلى سرّيةً محجوبةٌ تمامًا عمّن لا يملك التصريح المناسب.</p></div>
+          </li>
+          <li>
+            <span class="b">📜</span>
+            <div><h4>سجل تدقيقٍ غير قابلٍ للتعديل</h4><p>كل إجراءٍ يُكتب في سجلٍّ دائمٍ لا يُمحى ولا يُحرَّر — حتى لو حاول مديرٌ النظام.</p></div>
+          </li>
+          <li>
+            <span class="b">🚪</span>
+            <div><h4>حمايةٌ من الوصول المباشر</h4><p>لا يمكن لأحدٍ «تخمين» رابطٍ للوصول إلى سجلٍّ لا يحقّ له — النظام يتحقّق في كل طلب.</p></div>
+          </li>
+          <li>
+            <span class="b">🔐</span>
+            <div><h4>الفرض على الخادم + تشفير + تحقّقٌ ثنائي</h4><p>القرار الأمني يُتّخذ في العقل المحمي لا على الشاشة، مع تشفيرٍ ودخولٍ بخطوتين.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:38px">
+      <p>
+        <strong>المبدأ الذهبي:</strong> «إخفاء الزرّ» ليس أمانًا. في الأنظمة الضعيفة تُخفى الأزرار من الشاشة فقط،
+        بينما المعلومة ما تزال قابلةً للوصول من الخلف. أمّا هنا فكلّ قرارٍ أمنيٍّ يُفرض في
+        <strong>الخادم</strong> — العقل المحمي — بحيث يستحيل تجاوزه من الواجهة.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- WHAT WE BUILT -->
+<section id="built">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">من الرؤية إلى الواقع</div>
+      <h2>ما الذي أنجزناه فعلًا</h2>
+      <p class="lead">
+        لم يبقَ هذا مجرّد فكرة. بنينا نظامًا متكاملًا وعاملًا، يغطّي عرضًا واسعًا من وظائف المؤسسة.
+        هذه الأرقام تلخّص حجم ما تحقّق:
+      </p>
+    </div>
+
+    <div class="stats reveal" style="margin-bottom:54px">
+      <div class="stat"><div class="num">27</div><div class="lbl">وحدةً وظيفيةً محميّة</div></div>
+      <div class="stat"><div class="num">‎50+</div><div class="lbl">صفحةً وأداةً متخصّصة</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">مجالاتٍ مؤسسية رئيسية</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">مستوياتٍ من التصنيف الأمني</div></div>
+      <div class="stat"><div class="num">‎575+</div><div class="lbl">اختبارًا آليًا للجودة</div></div>
+      <div class="stat"><div class="num">‎88%</div><div class="lbl">نسبة تغطية الاختبارات</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">لغتان (عربي + إنجليزي)</div></div>
+      <div class="stat"><div class="num">‎100%</div><div class="lbl">فرض الأمان على الخادم</div></div>
+    </div>
+
+    <div class="section-head narrow reveal">
+      <h3 style="font-family:'Amiri';font-size:1.9rem">شجرة الوظائف: ‎8 مجالاتٍ تتفرّع منها ‎27 وحدة</h3>
+      <p class="muted">النظام كلّه يتفرّع من جذرٍ واحد إلى ثمانية مجالاتٍ مؤسسية، وكل مجالٍ يضمّ وحداته الخاصة:</p>
+    </div>
+
+    <div class="treetop reveal">
+      <div class="root-node">المنظومة المركزية</div>
+      <div class="branch-line"></div>
+    </div>
+
+    <div class="deptgrid reveal">
+      <div class="dept c1">
+        <div class="dh"><h4>القيادة والتحكّم</h4><span class="cnt">‎7</span></div>
+        <div class="chips">
+          <span class="chip">لوحة القيادة</span><span class="chip">مركز القيادة</span>
+          <span class="chip">التقارير</span><span class="chip">منشئ التقارير</span>
+          <span class="chip">منشئ اللوحات</span><span class="chip">التوأم الرقمي</span><span class="chip">التقويم</span>
+        </div>
+      </div>
+      <div class="dept c2">
+        <div class="dh"><h4>الموارد البشرية</h4><span class="cnt">‎8</span></div>
+        <div class="chips">
+          <span class="chip">شؤون الموظفين</span><span class="chip">الحضور</span>
+          <span class="chip">الإجازات</span><span class="chip">الرواتب</span>
+          <span class="chip">التوظيف</span><span class="chip">تقييم الأداء</span>
+          <span class="chip">التدريب</span><span class="chip">الهيكل التنظيمي</span>
+        </div>
+      </div>
+      <div class="dept c3">
+        <div class="dh"><h4>المالية والمشتريات</h4><span class="cnt">‎5</span></div>
+        <div class="chips">
+          <span class="chip">المالية</span><span class="chip">المشتريات</span>
+          <span class="chip">المخزون</span><span class="chip">العقود</span><span class="chip">الأصول</span>
+        </div>
+      </div>
+      <div class="dept c4">
+        <div class="dh"><h4>العمليات والميدان</h4><span class="cnt">‎5</span></div>
+        <div class="chips">
+          <span class="chip">العمليات</span><span class="chip">المشاريع</span>
+          <span class="chip">الأسطول</span><span class="chip">الحوادث</span>
+          <span class="chip">الخرائط الجغرافية</span>
+        </div>
+      </div>
+      <div class="dept c5">
+        <div class="dh"><h4>السجلات والوثائق</h4><span class="cnt">‎7</span></div>
+        <div class="chips">
+          <span class="chip">الوثائق</span><span class="chip">قاعدة المعرفة</span>
+          <span class="chip">الأرشيف</span><span class="chip">الملفات</span>
+          <span class="chip">المسح الضوئي</span><span class="chip">الاستيراد</span>
+          <span class="chip">التواقيع الرقمية</span>
+        </div>
+      </div>
+      <div class="dept c6">
+        <div class="dh"><h4>الخدمات والتواصل</h4><span class="cnt">‎7</span></div>
+        <div class="chips">
+          <span class="chip">مكتب المساعدة</span><span class="chip">الاجتماعات</span>
+          <span class="chip">المحادثة</span><span class="chip">النماذج</span>
+          <span class="chip">سير العمل</span><span class="chip">الإعلانات</span><span class="chip">الفعاليات</span>
+        </div>
+      </div>
+      <div class="dept c7">
+        <div class="dh"><h4>الحوكمة والامتثال</h4><span class="cnt">‎5</span></div>
+        <div class="chips">
+          <span class="chip">سجل التدقيق</span><span class="chip">الامتثال</span>
+          <span class="chip">إدارة المخاطر</span><span class="chip">الإدارة والصلاحيات</span>
+          <span class="chip">الأمان والجلسات</span>
+        </div>
+      </div>
+      <div class="dept c8">
+        <div class="dh"><h4>المنصّة والتكامل</h4><span class="cnt">‎6</span></div>
+        <div class="chips">
+          <span class="chip">المساعد الذكي</span><span class="chip">التكاملات</span>
+          <span class="chip">بوابة المطوّرين</span><span class="chip">السوق</span>
+          <span class="chip">مساحات العمل</span><span class="chip">الإعدادات</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">أين نقف من الكمال</div>
+      <h2>كم غطّينا من النظام المثالي؟</h2>
+      <p class="lead">
+        النظام المثالي «الكامل» هدفٌ متحرّك تطمح إليه كبرى المؤسسات على مدى سنوات. الصورة الصادقة:
+        غطّينا <strong>الجزء الأكبر</strong> من وظائف نظامٍ احترافي، مع نضجٍ متفاوتٍ بين المجالات.
+      </p>
+    </div>
+
+    <div class="covgrid reveal">
+      <div>
+        <div class="bar"><div class="top"><b>الهوية والصلاحيات والأمان</b><span data-v="95">٩٥٪</span></div><div class="track"><div class="fill" style="width:95%;background:linear-gradient(90deg,var(--clay-deep),var(--clay))"></div></div></div>
+        <div class="bar"><div class="top"><b>الحوكمة والتدقيق والامتثال</b><span data-v="90">٩٠٪</span></div><div class="track"><div class="fill" style="width:90%;background:linear-gradient(90deg,var(--clay-deep),var(--clay))"></div></div></div>
+        <div class="bar"><div class="top"><b>الموارد البشرية</b><span data-v="85">٨٥٪</span></div><div class="track"><div class="fill" style="width:85%;background:linear-gradient(90deg,var(--ochre),#D8B86A)"></div></div></div>
+        <div class="bar"><div class="top"><b>المالية والمشتريات</b><span data-v="85">٨٥٪</span></div><div class="track"><div class="fill" style="width:85%;background:linear-gradient(90deg,var(--ochre),#D8B86A)"></div></div></div>
+        <div class="bar"><div class="top"><b>السجلات والوثائق</b><span data-v="85">٨٥٪</span></div><div class="track"><div class="fill" style="width:85%;background:linear-gradient(90deg,var(--sage),#97A584)"></div></div></div>
+        <div class="bar"><div class="top"><b>العمليات والمشاريع</b><span data-v="80">٨٠٪</span></div><div class="track"><div class="fill" style="width:80%;background:linear-gradient(90deg,var(--sage),#97A584)"></div></div></div>
+        <div class="bar"><div class="top"><b>الذكاء الاصطناعي والأتمتة</b><span data-v="55">٥٥٪</span></div><div class="track"><div class="fill" style="width:55%;background:linear-gradient(90deg,var(--slate),#7A98A8)"></div></div></div>
+        <div class="bar" style="margin-bottom:0"><div class="top"><b>التشغيل الإنتاجي المتقدّم</b><span data-v="50">٥٠٪</span></div><div class="track"><div class="fill" style="width:50%;background:linear-gradient(90deg,var(--slate),#7A98A8)"></div></div></div>
+      </div>
+
+      <div class="donutwrap">
+        <svg width="220" height="220" viewBox="0 0 220 220" id="donut">
+          <circle cx="110" cy="110" r="86" fill="none" stroke="var(--bg-2)" stroke-width="20"/>
+          <circle id="donutArc" cx="110" cy="110" r="86" fill="none" stroke="var(--clay)" stroke-width="20"
+                  stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="108"
+                  transform="rotate(-90 110 110)"/>
+          <text x="110" y="104" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="46" fill="var(--clay-deep)">‎80٪</text>
+          <text x="110" y="134" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="14" fill="var(--ink-3)">تغطية إجمالية</text>
+        </svg>
+        <p class="donut-cap">من الوظائف الجوهرية لنظام ERP احترافيٍّ متكامل — منجزةٌ وعاملة.</p>
+      </div>
+    </div>
+
+    <!-- WHAT REMAINS -->
+    <div class="panel reveal" style="margin-top:46px">
+      <h3 style="font-family:'IBM Plex Sans Arabic';font-weight:700">بصراحةٍ كاملة: ما الذي يتبقّى للوصول إلى «الكمال»</h3>
+      <p class="muted" style="margin-bottom:22px">هذه بنودٌ متقدّمة على مسار الإنتاج واسع النطاق — معروفةٌ ومخطَّطٌ لها، وليست ثغرات:</p>
+      <div class="remain"><span class="k">١</span><div><b>العزل التامّ للشبكة (Air-gap) وأجهزة التشفير المخصّصة</b> <span>— لأعلى درجات السيادة الأمنية في البيئات الحسّاسة.</span></div></div>
+      <div class="remain"><span class="k">٢</span><div><b>الاعتماد الأمني الرسمي واختبار الاختراق</b> <span>— تدقيقٌ خارجيٌّ مستقلٌّ قبل التشغيل في أعلى التصنيفات.</span></div></div>
+      <div class="remain"><span class="k">٣</span><div><b>التوافر العالي ومقاومة الأعطال (High Availability)</b> <span>— خوادم متعدّدة تضمن عدم توقّف الخدمة إطلاقًا.</span></div></div>
+      <div class="remain"><span class="k">٤</span><div><b>تعميق محرّكات الذكاء والأتمتة وسير العمل</b> <span>— موجودةٌ اليوم كنماذج عاملة، وتحتاج تعميقًا لتغطية كل الحالات.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- IDEAL / MATURITY -->
+<section id="ideal">
+  <div class="wrap">
+    <div class="section-head narrow reveal">
+      <div class="eyebrow">الصورة الكبرى</div>
+      <h2>كيف يبدو النظام المثالي — وأين نقف؟</h2>
+      <p class="lead">
+        نضج الأنظمة المؤسسية يتدرّج عبر خمس مراحل. ننتقل اليوم بثقةٍ من المرحلة الثالثة (نظامٌ موحّد
+        وآمن) نحو الرابعة (الذكاء والأتمتة) — وهو ما يضع المؤسسة في مصافٍ متقدّمة.
+      </p>
+    </div>
+
+    <div class="ladder reveal">
+      <div class="step">
+        <div class="lv">١</div><h4>يدويٌّ وورقي</h4>
+        <p>ملفّاتٌ وجداولُ متفرّقة، واعتمادٌ كاملٌ على الجهد البشري.</p>
+      </div>
+      <div class="step">
+        <div class="lv">٢</div><h4>رقمنةٌ جزئية</h4>
+        <p>أنظمةٌ منفصلةٌ لكلّ قسم، لا تتحدّث مع بعضها.</p>
+      </div>
+      <div class="step here">
+        <span class="badge">★ موقعنا</span>
+        <div class="lv">٣</div><h4>نظامٌ موحّدٌ وآمن</h4>
+        <p>منصّةٌ واحدةٌ تربط الأقسام، بصلاحياتٍ وتدقيقٍ كامل. ✓ منجز</p>
+      </div>
+      <div class="step here">
+        <div class="lv">٤</div><h4>ذكاءٌ وأتمتة</h4>
+        <p>مساعدٌ ذكيٌّ وتنبيهاتٌ استباقية وسير عملٍ آلي. ◑ قيد التعميق</p>
+      </div>
+      <div class="step">
+        <div class="lv">٥</div><h4>مؤسسةٌ ذاتية القيادة</h4>
+        <p>تنبّؤٌ وتحسينٌ مستمرٌّ شبه تلقائيٍّ للقرارات. الأفق القادم.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:44px">
+      <p>
+        <strong>الخلاصة:</strong> النظام تجاوز مرحلة «الفكرة» و«النموذج الأولي» إلى منصّةٍ عاملةٍ
+        تغطّي عرض المؤسسة بأمانٍ بمعايير حكومية. ما تبقّى هو تعميقٌ وتصلّبٌ تدريجي — لا إعادة بناء.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section>
+  <div class="wrap">
+    <div class="closing reveal">
+      <h2>باختصار لصاحب القرار</h2>
+      <p style="max-width:680px">
+        أمامك أساسٌ مؤسسيٌّ متين: نظامٌ واحدٌ يوحّد المعلومة، ويؤتمت العمل، ويكشف الصورة لحظيًا،
+        ويحمي كل ذلك بأمانٍ مفروضٍ في العمق لا في الواجهة. عربيٌّ بالكامل، عاملٌ فعليًا، وقابلٌ للنموّ.
+      </p>
+      <div class="pts">
+        <div class="pt"><b>مبنيٌّ وعامل</b><span>ليس عرضًا تقديميًا — منصّةٌ حيّةٌ بأكثر من ‎50 صفحةً وظيفية واختباراتٍ آليةٍ شاملة.</span></div>
+        <div class="pt"><b>آمنٌ بالتصميم</b><span>صلاحياتٌ، وتصنيفٌ أمنيٌّ من ‎4 مستويات، وسجلُّ تدقيقٍ لا يُمحى — منذ السطر الأول.</span></div>
+        <div class="pt"><b>جاهزٌ للنموّ</b><span>غطّينا الجزء الأكبر من الرؤية، والبقية تعميقٌ مخطَّطٌ له على مسارٍ واضح.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  وثيقةٌ تعريفيةٌ تنفيذية · منظومة إدارة المؤسسة المتكاملة · عربيٌّ بالكامل
+</footer>
+
+</body>
+</html>

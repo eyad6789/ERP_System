@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.git/**)",
+      "Read(./**/.git/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/*.zip)",
+      "Read(./**/*.tar.gz)",
+      "Read(./node_modules/**)",
+      "Read(./**/node_modules/**)",
+      "Read(./.next/**)",
+      "Read(./dist/**)",
+      "Read(./build/**)",
+      "Read(./coverage/**)",
+      "Read(./package-lock.json)",
+      "Read(./**/package-lock.json)",
+      "Read(./pnpm-lock.yaml)",
+      "Read(./yarn.lock)",
+      "Read(./venv/**)",
+      "Read(./.venv/**)",
+      "Read(./**/.venv/**)",
+      "Read(./**/__pycache__/**)",
+      "Read(./**/*.pyc)",
+      "Read(./.pytest_cache/**)",
+      "Read(./**/.pytest_cache/**)",
+      "Read(./.mypy_cache/**)",
+      "Read(./**/.mypy_cache/**)",
+      "Read(./**/.ruff_cache/**)",
+      "Read(./backend/media/**)",
+      "Read(./backend/erp_backend.egg-info/**)",
+      "Read(./frontend/dist/**)",
+      "Read(./frontend/coverage/**)",
+      "Read(./*.html)"
+    ]
+  }
+}

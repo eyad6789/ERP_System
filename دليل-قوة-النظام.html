@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصّة الإدارة المؤسسية المتكاملة — دليل القوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* لوحة دافئة بأسلوب Anthropic — حِبر دافئ على عاجٍ مريح للقراءة */
+    --bg:        #F4EFE6;
+    --bg-soft:   #EFE9DD;
+    --paper:     #FBF8F2;
+    --paper-2:   #F7F2E9;
+    --ink:       #2A2521;
+    --ink-soft:  #5C544A;
+    --ink-faint: #8A8073;
+    --line:      #E2D8C6;
+    --line-soft: #ECE4D5;
+    /* لمسات النظام الأصلي: ذهب الوزارة + طين دافئ */
+    --gold:      #B0852B;
+    --gold-deep: #8C6A1F;
+    --clay:      #C26A47;
+    --clay-soft: #D98B6A;
+    /* ألوان مستويات التصنيف الأمني (كما في النظام الحقيقي) */
+    --c1: #4F86A8;  /* عام */
+    --c2: #B0852B;  /* مقيّد */
+    --c3: #C68A33;  /* سري */
+    --c4: #BF5B4C;  /* سري للغاية */
+    --ok: #4E7C59;
+    --shadow: 0 1px 2px rgba(42,37,33,.04), 0 8px 28px rgba(42,37,33,.06);
+    --shadow-lg: 0 2px 6px rgba(42,37,33,.06), 0 24px 60px rgba(42,37,33,.10);
+    --radius: 18px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Tajawal", system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 700px at 100% -5%, #F8EFDD 0%, transparent 55%),
+      radial-gradient(1000px 600px at -5% 10%, #F1ECE0 0%, transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ font-family:"El Messiri", serif; font-weight:700; line-height:1.3; margin:0; }
+  p{ margin:0 0 1em; }
+  a{ color:var(--gold-deep); }
+  .mono{ font-family:"IBM Plex Mono", monospace; direction:ltr; unicode-bidi:isolate; }
+
+  /* ===== شريط التقدّم العلوي ===== */
+  .progress{ position:fixed; top:0; right:0; left:0; height:3px; z-index:200; background:transparent; }
+  .progress > i{ display:block; height:100%; width:0;
+    background:linear-gradient(90deg, var(--gold), var(--clay)); }
+
+  /* ===== التنقّل ===== */
+  nav.top{
+    position:sticky; top:0; z-index:100;
+    backdrop-filter:saturate(1.3) blur(12px);
+    background:rgba(244,239,230,.82);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .wrap{ max-width:1180px; margin:0 auto; padding:.6rem 1.4rem;
+    display:flex; align-items:center; gap:1.2rem; }
+  nav.top .brand{ font-family:"El Messiri",serif; font-weight:700; font-size:1.05rem;
+    display:flex; align-items:center; gap:.55rem; white-space:nowrap; }
+  nav.top .brand .dot{ width:12px; height:12px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-deep)); box-shadow:0 0 0 4px rgba(176,133,43,.15); }
+  nav.top .links{ display:flex; gap:.2rem; margin-inline-start:auto; overflow-x:auto; }
+  nav.top .links a{ color:var(--ink-soft); text-decoration:none; font-size:.86rem; font-weight:500;
+    padding:.35rem .7rem; border-radius:999px; white-space:nowrap; transition:.18s; }
+  nav.top .links a:hover{ background:var(--paper); color:var(--ink); }
+
+  /* ===== الحاوية ===== */
+  .container{ max-width:1180px; margin:0 auto; padding:0 1.4rem; }
+  section{ padding:5.5rem 0; }
+  section + section{ border-top:1px solid var(--line-soft); }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem;
+    font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--gold-deep); font-weight:500;
+    background:linear-gradient(var(--paper),var(--paper)); border:1px solid var(--line);
+    padding:.32rem .8rem; border-radius:999px; direction:ltr; }
+  .section-head{ max-width:760px; margin-bottom:3rem; }
+  .section-head h2{ font-size:clamp(1.9rem, 4vw, 2.9rem); margin:1rem 0 .6rem; }
+  .section-head p.lead{ font-size:1.18rem; color:var(--ink-soft); }
+
+  /* ===== البطل (Hero) ===== */
+  .hero{ padding:6rem 0 4.5rem; position:relative; }
+  .hero .glyph{ position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:
+      linear-gradient(rgba(176,133,43,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176,133,43,.06) 1px, transparent 1px);
+    background-size:46px 46px; -webkit-mask-image:radial-gradient(900px 500px at 80% 0%, #000, transparent 70%); }
+  .hero h1{ font-size:clamp(2.4rem, 6vw, 4.4rem); line-height:1.18; letter-spacing:-.01em; }
+  .hero h1 .accent{ background:linear-gradient(120deg, var(--gold-deep), var(--clay));
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .sub{ font-size:1.3rem; color:var(--ink-soft); max-width:680px; margin-top:1.4rem; }
+  .hero .meta-row{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:2rem; }
+  .pill{ display:inline-flex; align-items:center; gap:.5rem; background:var(--paper);
+    border:1px solid var(--line); border-radius:999px; padding:.45rem .95rem;
+    font-size:.9rem; font-weight:500; box-shadow:var(--shadow); }
+  .pill .led{ width:8px; height:8px; border-radius:50%; background:var(--ok);
+    box-shadow:0 0 0 3px rgba(78,124,89,.18); animation:pulse 2.2s infinite; }
+  @keyframes pulse{ 50%{ box-shadow:0 0 0 7px rgba(78,124,89,0); } }
+
+  /* ===== شبكة الإحصاءات ===== */
+  .stat-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(165px,1fr)); gap:1rem; margin-top:3rem; }
+  .stat{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.5rem 1.4rem; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .stat::before{ content:""; position:absolute; top:0; right:0; height:3px; width:46px;
+    background:linear-gradient(90deg, var(--gold), transparent); }
+  .stat .num{ font-family:"El Messiri",serif; font-size:2.5rem; font-weight:700; color:var(--ink);
+    line-height:1; display:flex; align-items:baseline; gap:.2rem; }
+  .stat .num small{ font-size:1.1rem; color:var(--gold-deep); }
+  .stat .lbl{ color:var(--ink-soft); font-size:.95rem; margin-top:.5rem; }
+
+  /* ===== البطاقات العامة ===== */
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.8rem; box-shadow:var(--shadow); transition:transform .2s, box-shadow .2s; }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+  .grid{ display:grid; gap:1.2rem; }
+  .grid.cols-2{ grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); }
+  .grid.cols-3{ grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); }
+
+  .icon-badge{ width:46px; height:46px; border-radius:13px; display:grid; place-items:center;
+    background:linear-gradient(140deg, #F6ECD6, #F1E6CD); border:1px solid var(--line);
+    color:var(--gold-deep); margin-bottom:1rem; }
+  .icon-badge svg{ width:24px; height:24px; }
+  .card h3{ font-size:1.25rem; margin-bottom:.5rem; }
+  .card p{ color:var(--ink-soft); font-size:.98rem; margin:0; }
+
+  /* صندوق تعريف المصطلح */
+  .term{ background:linear-gradient(180deg, #FBF6EA, #F8F1E2);
+    border:1px solid var(--line); border-inline-start:4px solid var(--gold);
+    border-radius:12px; padding:1rem 1.2rem; margin:1.2rem 0; }
+  .term b{ font-family:"El Messiri",serif; color:var(--gold-deep); }
+  .term .en{ font-family:"IBM Plex Mono",monospace; font-size:.82rem; color:var(--clay);
+    direction:ltr; unicode-bidi:isolate; }
+
+  /* ===== الجداول ===== */
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); background:var(--paper); }
+  table{ width:100%; border-collapse:collapse; min-width:560px; }
+  thead th{ background:var(--paper-2); text-align:right; font-family:"El Messiri",serif;
+    font-size:.92rem; color:var(--ink); padding:.95rem 1.1rem; border-bottom:2px solid var(--line);
+    white-space:nowrap; position:sticky; top:0; }
+  tbody td{ padding:.85rem 1.1rem; border-bottom:1px solid var(--line-soft); font-size:.95rem; color:var(--ink-soft); }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover td{ background:var(--paper-2); }
+  td .mono{ color:var(--gold-deep); font-size:.85rem; }
+
+  .chip{ display:inline-block; font-size:.74rem; font-weight:500; padding:.18rem .6rem;
+    border-radius:999px; font-family:"IBM Plex Mono",monospace; direction:ltr; }
+  .chip.get{ background:#E4EEF3; color:#2E6588; }
+  .chip.post{ background:#E4EFE6; color:#356B43; }
+  .chip.patch{ background:#F6EFD9; color:#8A6A14; }
+  .chip.del{ background:#F6E4E0; color:#A8483A; }
+  .chip.gate{ background:#F3E7CF; color:var(--gold-deep); }
+  .chip.tool{ background:#EAE6DC; color:var(--ink-soft); }
+
+  /* ===== سلّم التصنيف الأمني ===== */
+  .ladder{ display:grid; gap:.7rem; }
+  .rung{ display:flex; align-items:center; gap:1.1rem; background:var(--paper);
+    border:1px solid var(--line); border-radius:14px; padding:1rem 1.3rem; box-shadow:var(--shadow);
+    position:relative; }
+  .rung .lvl{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    color:#fff; font-family:"El Messiri",serif; font-weight:700; font-size:1.2rem; flex:none; }
+  .rung .meta{ flex:1; }
+  .rung .meta b{ font-family:"El Messiri",serif; font-size:1.1rem; }
+  .rung .meta span{ display:block; color:var(--ink-faint); font-size:.86rem; }
+  .rung .en{ font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-faint); direction:ltr; }
+  .rung .bar{ position:absolute; bottom:0; right:0; height:3px; border-radius:0 0 14px 14px; }
+
+  /* ===== سير العمل / المخطط ===== */
+  .flow{ display:flex; flex-wrap:wrap; align-items:stretch; gap:.6rem; counter-reset:step; }
+  .flow .node{ flex:1; min-width:170px; background:var(--paper); border:1px solid var(--line);
+    border-radius:14px; padding:1.2rem; box-shadow:var(--shadow); position:relative; }
+  .flow .node::before{ counter-increment:step; content:counter(step);
+    position:absolute; top:-12px; inset-inline-start:14px; width:26px; height:26px; border-radius:50%;
+    background:linear-gradient(140deg,var(--gold),var(--gold-deep)); color:#fff; font-family:"El Messiri",serif;
+    display:grid; place-items:center; font-size:.85rem; box-shadow:0 4px 10px rgba(140,106,31,.3); }
+  .flow .node h4{ font-size:1rem; margin:.2rem 0 .4rem; }
+  .flow .node p{ font-size:.86rem; color:var(--ink-soft); margin:0; }
+  .flow .arrow{ display:grid; place-items:center; color:var(--gold); font-size:1.4rem; }
+
+  /* ===== معاينة واجهة النظام الداكنة ===== */
+  .preview{ background:linear-gradient(160deg, #1b1916, #121212); border:1px solid #2c2a25;
+    border-radius:var(--radius); padding:1.4rem; box-shadow:var(--shadow-lg); color:#e8e0d0;
+    font-size:.9rem; position:relative; overflow:hidden; }
+  .preview::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(600px 200px at 80% 0%, rgba(201,162,39,.12), transparent 60%); }
+  .preview .bar{ display:flex; gap:.4rem; margin-bottom:1rem; }
+  .preview .bar i{ width:11px; height:11px; border-radius:50%; background:#3a382f; }
+  .preview .kpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; }
+  .preview .kpi > div{ background:linear-gradient(160deg,#222220,#1c1b19); border:1px solid #2c2a25;
+    border-radius:11px; padding:.8rem; }
+  .preview .kpi b{ font-family:"El Messiri",serif; font-size:1.5rem; color:#e6c757; display:block; }
+  .preview .kpi span{ font-size:.72rem; color:#9b937f; }
+  .preview .lock{ color:#cf6a5b; }
+
+  /* مكوّن الميزة الموسّعة */
+  .feature{ display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center; }
+  .feature.rev{ grid-template-columns:1fr 1.1fr; }
+  .feature .body h3{ font-size:1.6rem; margin-bottom:.8rem; }
+  .feature .body p{ color:var(--ink-soft); }
+  .check{ list-style:none; padding:0; margin:1.2rem 0 0; }
+  .check li{ display:flex; gap:.7rem; align-items:flex-start; margin-bottom:.7rem; color:var(--ink); font-size:.97rem; }
+  .check li svg{ width:20px; height:20px; color:var(--ok); flex:none; margin-top:3px; }
+
+  /* اقتباس / تأكيد */
+  .quote{ background:linear-gradient(160deg, #2A2521, #211d19); color:#F4EFE6;
+    border-radius:24px; padding:3rem 2.5rem; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; }
+  .quote::before{ content:"“"; position:absolute; font-family:"El Messiri",serif; font-size:9rem;
+    color:rgba(201,162,39,.18); top:-1.5rem; inset-inline-start:1.5rem; }
+  .quote p{ font-family:"El Messiri",serif; font-size:1.5rem; line-height:1.7; position:relative; margin:0; }
+  .quote .accent{ color:#E6C757; }
+
+  /* تذييل */
+  footer{ background:var(--bg-soft); border-top:1px solid var(--line); padding:3.5rem 0; color:var(--ink-soft); }
+  footer .container{ display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center; }
+  .stack-badges{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .stack-badges span{ background:var(--paper); border:1px solid var(--line); border-radius:8px;
+    padding:.3rem .7rem; font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-soft); direction:ltr; }
+
+  /* بلا ظهورٍ تدريجي — كلُّ شيءٍ ظاهرٌ دفعةً واحدة */
+  .reveal{ opacity:1; transform:none; }
+
+  @media (max-width:780px){
+    body{ font-size:16px; }
+    .feature, .feature.rev{ grid-template-columns:1fr; }
+    nav.top .links{ display:none; }
+    section{ padding:4rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ التنقّل ============ -->
+<nav class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> منصّة الإدارة المؤسسية</div>
+    <div class="links">
+      <a href="#what">ما هو ERP</a>
+      <a href="#scale">الحجم</a>
+      <a href="#modules">الوحدات</a>
+      <a href="#security">الأمن</a>
+      <a href="#ai">الذكاء الاصطناعي</a>
+      <a href="#maps">الخرائط</a>
+      <a href="#dev">بوّابة المطوّرين</a>
+      <a href="#files">الملفات والمسح</a>
+      <a href="#live">على الهواء</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ البطل ============ -->
+<header class="hero">
+  <div class="glyph"></div>
+  <div class="container">
+    <span class="eyebrow">ENTERPRISE OPERATING SYSTEM</span>
+    <h1>ليست مجرّد برنامج.<br/>بل <span class="accent">جهازٌ عصبيٌّ</span> كامل<br/>لإدارة مؤسسة.</h1>
+    <p class="sub">منصّةٌ سياديّةٌ متكاملة تجمع كلّ ما تفعله المؤسسة — الأفراد، المال، الوثائق، العمليات، الميدان، والأمن — في نظامٍ واحدٍ محكم، يحرس كلّ معلومةٍ بمستوى تصنيفها، ويسجّل كلّ حركة، ويُجيب عن أسئلتك من بياناتك مباشرةً.</p>
+    <div class="meta-row">
+      <span class="pill"><span class="led"></span> يعمل الآن على الهواء — <span class="mono">speedit-iq.com</span></span>
+      <span class="pill">🇮🇶 ثنائيّ اللغة: عربي / English</span>
+      <span class="pill">🛡️ مصمَّم بمعايير أمنيّة صارمة</span>
+    </div>
+
+    <div class="stat-grid reveal">
+      <div class="stat"><div class="num">27<small>+</small></div><div class="lbl">وحدة عمل متكاملة</div></div>
+      <div class="stat"><div class="num">52</div><div class="lbl">صفحة وأداة مترابطة</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">قطاعات إدارية منظَّمة</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">مستويات تصنيف أمني</div></div>
+      <div class="stat"><div class="num">440<small>+</small></div><div class="lbl">اختبار آلي تلقائي</div></div>
+      <div class="stat"><div class="num">88<small>%</small></div><div class="lbl">تغطية الكود بالاختبار</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ما هو ERP ============ -->
+<section id="what">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">THE BIG PICTURE</span>
+      <h2>ما هو نظام «ERP» أساسًا؟</h2>
+      <p class="lead">قبل أن نتحدّث عن القوّة، لنفهم الفكرة في جملةٍ واحدة يفهمها أيّ شخص.</p>
+    </div>
+
+    <div class="term reveal">
+      <span class="en">ERP — Enterprise Resource Planning</span><br/>
+      <b>تخطيط موارد المؤسسة:</b> برنامجٌ واحدٌ يُدير كلّ أقسام المؤسسة في مكانٍ واحدٍ بدل عشرات البرامج والملفّات المتفرّقة. بدلًا من أن يكون لكلّ قسمٍ دفترُه وجدول الإكسل خاصّته الذي لا يعرفه غيره، يصبح الجميع يكتبون ويقرؤون من «مصدر حقيقةٍ واحد».
+    </div>
+
+    <div class="grid cols-2 reveal" style="margin-top:2rem;">
+      <div class="card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18M3 12h18M3 17h18" stroke-linecap="round"/><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="17" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>قبل: جزرٌ منعزلة</h3>
+        <p>قسم الموارد البشرية في ملفّ، المالية في ملفّ آخر، الوثائق في أدراج، الميدان في رسائل واتساب. لا أحد يرى الصورة كاملة، والمعلومة تضيع أو تتكرّر أو تتعارض.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round"/></svg>
+        </div>
+        <h3>بعد: مركزٌ عصبيٌّ واحد</h3>
+        <p>كلّ قسمٍ يعمل في وحدته، لكنّها كلّها متصلة. تُدخل بيانات الموظّف مرّة، فتظهر في الحضور والرواتب والتقييم تلقائيًّا. ومركز القيادة يرى كلّ شيءٍ في لوحةٍ واحدة.</p>
+      </div>
+    </div>
+
+    <p class="reveal" style="margin-top:2rem; font-size:1.12rem; color:var(--ink-soft); max-width:820px;">
+      ما بنيناه هنا ليس نظام ERP تقليديًّا فحسب، بل <b style="color:var(--ink)">نظام تشغيلٍ مؤسسيّ سياديّ</b> — صُمِّم منذ أساسه ليتعامل مع معلوماتٍ حسّاسة ومصنّفة، يصلح للوزارات والجهات الكبرى التي لا تحتمل تسرُّب معلومةٍ واحدة. الأمن فيه ليس إضافةً لاحقة، بل هو الأساس الذي بُني فوقه كلُّ شيء.
+    </p>
+  </div>
+</section>
+
+<!-- ============ الحجم ============ -->
+<section id="scale" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">THE SCALE</span>
+      <h2>حجمُ ما أُنجِز</h2>
+      <p class="lead">لتشعر بالعمق: هذه ليست واجهةً جميلة فوق قاعدة بيانات، بل منظومةٌ كاملة بُنيت طبقةً فوق طبقة.</p>
+    </div>
+
+    <div class="grid cols-3 reveal">
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>عمارةٌ من أربع طبقات</h3>
+        <p>كلّ وحدةٍ مبنيّةٌ بفصلٍ صارمٍ بين المجال (القواعد) والتطبيق والبنية والواجهات — أسلوب هندسةٍ احترافيٌّ يجعل النظام قابلًا للنموّ دون أن ينهار.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7l8-4z"/></svg></div>
+        <h3>440+ اختبارًا تلقائيًّا</h3>
+        <p>كلّ ميزةٍ تحرسها اختباراتٌ آليّة تتأكّد أنها تعمل وأنّ الأمن لا يُخترق — تغطّي 88% من الكود. هذا ما يفصل النظام «التجريبي» عن النظام «الموثوق».</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17V9a2 2 0 012-2h2l2-2h4l2 2h2a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3"/></svg></div>
+        <h3>منهجيّة بناءٍ متوازية</h3>
+        <p>بُني النظام «موجةً تلو موجة» عبر فِرقٍ من الوكلاء الذكيّين يعملون بالتوازي، ثم يُدمج كلُّ شيءٍ مركزيًّا ويُختبر قبل أن يُعتمد ويُرفع — انضباطٌ هندسيٌّ نادر.</p>
+      </div>
+    </div>
+
+    <div class="term reveal" style="margin-top:2.5rem;">
+      <span class="en">Tech Stack</span><br/>
+      <b>على ماذا يقوم النظام؟</b> الخادم بلغة Python بإطار Django وقاعدة بيانات PostgreSQL وذاكرة Redis السريعة؛ والواجهة بلغة TypeScript وإطار React؛ وكلُّه مُحزَّمٌ داخل حاويات Docker تجعل تشغيله متطابقًا في أيّ مكان. وهناك خطّ تكاملٍ مستمرّ (CI) يرفض أيّ تعديلٍ يكسر الجودة أو الأمن.
+    </div>
+  </div>
+</section>
+
+<!-- ============ الوحدات ============ -->
+<section id="modules">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">52 PAGES · 8 SECTORS</span>
+      <h2>الوحدات: مؤسّسةٌ كاملةٌ في ثمانية قطاعات</h2>
+      <p class="lead">رُتِّبت كلُّ الصفحات في ثمانية قطاعاتٍ إدارية في قائمةٍ جانبيّة ذكيّة تُبرز قسمك، وتُقفل ما ليس من صلاحيّتك بقفلٍ ذهبيّ 🔒.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>القطاع</th><th>الوحدات والأدوات</th><th>اللون</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>مركز القيادة</b><br/><span class="mono" style="font-size:.78rem">Command Center</span></td>
+            <td>اللوحة الرئيسية · سجلّ النشاط · التقارير · باني اللوحات · باني التقارير · التوأم الرقمي · التقويم</td>
+            <td><span class="chip gate">ذهبي</span></td>
+          </tr>
+          <tr>
+            <td><b>الموارد البشرية</b><br/><span class="mono" style="font-size:.78rem">Human Resources</span></td>
+            <td>الأفراد · الأقسام · مساحات العمل · الحضور · الإجازات · الرواتب · التوظيف · تقييم الأداء · التدريب</td>
+            <td><span class="chip get">سماوي</span></td>
+          </tr>
+          <tr>
+            <td><b>المالية والمشتريات</b><br/><span class="mono" style="font-size:.78rem">Finance</span></td>
+            <td>المالية · المشتريات · المخزون · الأصول · العقود</td>
+            <td><span class="chip post">أخضر</span></td>
+          </tr>
+          <tr>
+            <td><b>العمليات والميدان</b><br/><span class="mono" style="font-size:.78rem">Operations</span></td>
+            <td>العمليات · المشاريع · الأسطول · الخرائط (GIS) · الحوادث · الاجتماعات · الفعاليات</td>
+            <td><span class="chip patch">برتقالي</span></td>
+          </tr>
+          <tr>
+            <td><b>السجلّات والمعرفة</b><br/><span class="mono" style="font-size:.78rem">Records</span></td>
+            <td>الوثائق · الملفّات · قاعدة المعرفة · الأرشيف · OCR · الماسح · الاستيراد · التواقيع · النماذج</td>
+            <td><span class="chip gate">ذهبي</span></td>
+          </tr>
+          <tr>
+            <td><b>الخدمة والتواصل</b><br/><span class="mono" style="font-size:.78rem">Service</span></td>
+            <td>مكتب المساعدة · المحادثة · الإعلانات · سير العمل</td>
+            <td><span class="chip get">سماوي</span></td>
+          </tr>
+          <tr>
+            <td><b>الحوكمة والأمن</b><br/><span class="mono" style="font-size:.78rem">Governance</span></td>
+            <td>الامتثال · المخاطر · سجلّ التدقيق · الأمن (كلمة المرور/MFA/الجلسات)</td>
+            <td><span class="chip del">أحمر</span></td>
+          </tr>
+          <tr>
+            <td><b>المنصّة والإدارة</b><br/><span class="mono" style="font-size:.78rem">Platform</span></td>
+            <td>المتجر · التكاملات · بوّابة المطوّرين · إدارة المستخدمين والأدوار · الإعدادات</td>
+            <td><span class="chip tool">رمادي</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="reveal" style="margin-top:1.5rem; color:var(--ink-faint); font-size:.92rem;">
+      كلُّ وحدةٍ تحمل علامة <span class="chip gate">مُقيَّدة</span> لا تظهر إلا لمن يملك صلاحيّتها؛ والأدوات المشتركة تحمل علامة <span class="chip tool">أداة عامّة</span> متاحةٌ لكلّ مستخدمٍ مُوثَّق. كلُّ وحدةٍ تدعم الإضافة والتعديل والحذف والبحث والفرز (ما يُعرف تقنيًّا بـ <span class="mono" style="color:var(--clay)">CRUD</span>).
+    </p>
+  </div>
+</section>
+
+<!-- ============ الأمن ============ -->
+<section id="security" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">SECURITY · THE FOUNDATION</span>
+      <h2>الأمن: حيث يتجلّى عمق النظام</h2>
+      <p class="lead">هذا هو قلب المنصّة. ليس قفلًا على الباب فحسب، بل طبقاتٌ متراكبةٌ من الحراسة تعمل في كلّ لحظة، حتى لو فشلت إحداها صمدت البقيّة.</p>
+    </div>
+
+    <!-- سلّم التصنيف -->
+    <h3 class="reveal" style="font-size:1.4rem; margin-bottom:1.2rem;">١. مستويات التصنيف الأمني الأربعة</h3>
+    <p class="reveal" style="color:var(--ink-soft); max-width:760px; margin-bottom:1.5rem;">
+      لكلّ مستخدمٍ «درجة تصريحٍ»، ولكلّ معلومةٍ «درجة تصنيف». القاعدة الذهبية: <b style="color:var(--ink)">لا ترى إلا ما تصريحك أعلى منه أو يساويه</b>. هذه القاعدة محفورةٌ في صميم قاعدة البيانات نفسها، لا في الواجهة فقط.
+    </p>
+    <div class="ladder reveal">
+      <div class="rung">
+        <div class="lvl" style="background:var(--c1)">١</div>
+        <div class="meta"><b>عام</b> <span>متاحٌ للجميع داخل المؤسسة دون قيد.</span></div>
+        <div class="en">PUBLIC</div>
+        <div class="bar" style="width:25%; background:var(--c1)"></div>
+      </div>
+      <div class="rung">
+        <div class="lvl" style="background:var(--c2)">٢</div>
+        <div class="meta"><b>مُقيَّد</b> <span>لأصحاب التصريح من الدرجة الثانية فما فوق.</span></div>
+        <div class="en">RESTRICTED</div>
+        <div class="bar" style="width:50%; background:var(--c2)"></div>
+      </div>
+      <div class="rung">
+        <div class="lvl" style="background:var(--c3)">٣</div>
+        <div class="meta"><b>سِرّي</b> <span>معلوماتٌ حسّاسة لا يصل إليها إلا قلّة.</span></div>
+        <div class="en">SECRET</div>
+        <div class="bar" style="width:75%; background:var(--c3)"></div>
+      </div>
+      <div class="rung">
+        <div class="lvl" style="background:var(--c4)">٤</div>
+        <div class="meta"><b>سِرّي للغاية</b> <span>أعلى درجات الحماية — لأصحاب التصريح الأعلى حصرًا.</span></div>
+        <div class="en">TOP SECRET</div>
+        <div class="bar" style="width:100%; background:var(--c4)"></div>
+      </div>
+    </div>
+
+    <div class="term reveal" style="margin-top:1.8rem;">
+      <span class="en">RBAC vs Clearance — بوّابتان مستقلّتان</span><br/>
+      يمرّ كلُّ طلبٍ من <b>بوّابتين</b> منفصلتين: <b>الدور</b> (هل يحقّ لقسمك فتح هذه الوحدة أساسًا؟) ثم <b>التصريح</b> (هل درجتك تسمح برؤية هذا السجلّ بالذات؟). يجب أن تنجح في الاثنتين معًا. المبدأ الحاكم هو <b style="color:var(--clay)">«المنع افتراضيًّا»</b> — كلُّ شيءٍ ممنوعٌ ما لم يُسمَح به صراحة.
+    </div>
+
+    <!-- نمطا الحجب -->
+    <div class="grid cols-2 reveal" style="margin-top:1.8rem;">
+      <div class="card">
+        <h3 style="font-size:1.15rem;">🔒 الإخفاء التامّ — كما في الأفراد</h3>
+        <p>إن كان سجلّ شخصٍ أعلى من تصريحك، فلن تراه <b>إطلاقًا</b> — لا في القوائم ولا في الأعداد. كأنّه غير موجود بالنسبة إليك. (تقنيًّا: تصفيةٌ على مستوى الاستعلام نفسه.)</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem;">🛡️ الحجب الانتقائي — كما في الوثائق</h3>
+        <p>تعلم بوجود الوثيقة، لكنّ عنوانها ومحتواها <b>يُحجَبان من الخادم</b> قبل أن يصلا إليك، وتظهر مقفلةً بعلامة 🔒. تعرف أنها هناك، لكنّك لا تقرأ حرفًا.</p>
+      </div>
+    </div>
+
+    <!-- حماية IDOR -->
+    <div class="feature reveal" style="margin-top:2.5rem;">
+      <div class="body">
+        <span class="eyebrow">IDOR DEFENSE</span>
+        <h3>درعٌ ضدّ التلاعب بالروابط</h3>
+        <p>من أشهر الثغرات في العالم أن يبدّل المستخدم رقمًا في الرابط ليصل إلى ملفٍّ ليس له. في نظامنا، دالّةٌ حارسةٌ واحدة <span class="mono" style="color:var(--clay)">enforce_object_clearance</span> تقف عند كلّ نقطة وصولٍ لمحتوًى مصنَّف — مطبَّقةٌ في <b>133 موضعًا</b> عبر النظام.</p>
+        <ul class="check">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> عند المنع: ترفض الطلب (خطأ 403) <b>وتُسجِّل المحاولة</b> فورًا.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> رسائل الخطأ موحَّدة فلا تكشف «هل الملفّ موجود أم لا».</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> لا فرق بين «غير موجود» و«ممنوع» — لا تسريب للمعلومة بالاستنتاج.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="preview">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:.8rem; direction:ltr; text-align:left; line-height:2;">
+            <div style="color:#9b937f">GET /api/documents/<span style="color:#e6c757">204</span></div>
+            <div style="color:#6fa8c7">→ clearance check…</div>
+            <div class="lock">✗ 403 — title & body withheld</div>
+            <div style="color:#9b937f; margin-top:.5rem">audit_log ←</div>
+            <div style="color:#cf6a5b">DENIED · view_document · Document:204</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- سجل التدقيق -->
+    <div class="feature rev reveal" style="margin-top:3rem;">
+      <div>
+        <div class="preview">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div style="font-size:.78rem; color:#9b937f; margin-bottom:.6rem;">سجلّ التدقيق — حمايةٌ ثلاثيّة الطبقات</div>
+          <div style="display:grid; gap:.5rem;">
+            <div style="background:#1c1b19; border:1px solid #2c2a25; border-radius:8px; padding:.5rem .7rem; font-size:.74rem;">
+              <span style="color:#e6c757">الطبقة ١</span> · حارسٌ في الكود يمنع التعديل
+            </div>
+            <div style="background:#1c1b19; border:1px solid #2c2a25; border-radius:8px; padding:.5rem .7rem; font-size:.74rem;">
+              <span style="color:#e6c757">الطبقة ٢</span> · مديرٌ يرفض دوالّ التحديث والحذف
+            </div>
+            <div style="background:#1c1b19; border:1px solid #2c2a25; border-radius:8px; padding:.5rem .7rem; font-size:.74rem;">
+              <span style="color:#e6c757">الطبقة ٣</span> · مُطلِقُ حدثٍ في قاعدة البيانات يمنع أيّ تعديلٍ من الجذر
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="eyebrow">APPEND-ONLY AUDIT LOG</span>
+        <h3>٢. سجلٌّ لا يُمحى ولا يُزوَّر</h3>
+        <p>كلُّ حركةٍ مهمّة — تسجيل دخول، فتح وحدة، قراءة ملفّ، تغيير صلاحية، محاولةٌ مرفوضة — تُكتَب في <b>سجلّ تدقيقٍ للإضافة فقط</b>. لا يمكن لأحدٍ — ولا حتى مدير النظام — أن يعدّل سطرًا أو يحذفه.</p>
+        <p>هذا «الإضافة فقط» محميٌّ بثلاث طبقاتٍ مستقلّة، آخرها <b>مُطلِقٌ على مستوى قاعدة البيانات</b> يرفض أيّ محاولة تعديلٍ حتى لو جاءت من خارج النظام تمامًا. كلُّ سطرٍ يحفظ: مَن، وماذا، ومتى، ومن أيّ عنوان IP، والنتيجة (سُمِح / مُنِع).</p>
+      </div>
+    </div>
+
+    <!-- MFA والجلسات -->
+    <div class="grid cols-3 reveal" style="margin-top:3rem;">
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+        <h3>٣. التحقّق بخطوتين</h3>
+        <p>دعمٌ كاملٌ للتحقّق الثنائي عبر تطبيقات المصادقة (<span class="mono" style="color:var(--clay)">TOTP</span>، نفس فكرة Google Authenticator). والأجمل: كُتِب يدويًّا وفق المعيار العالمي RFC 6238 <b>دون أيّ مكتبةٍ خارجية</b> — أمانٌ ذاتيُّ الاكتفاء.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>إدارة الجلسات</h3>
+        <p>يرى المستخدم كلّ جلساته النشطة على الأجهزة المختلفة، ويستطيع <b>إنهاء أيّ جلسةٍ عن بُعد</b> بضغطة. مفيدٌ إن نسي تسجيل الخروج من جهازٍ ما.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V6l8-4z"/></svg></div>
+        <h3>تحصينٌ شامل</h3>
+        <p>كلمات المرور مشفّرة بخوارزمية Argon2 القويّة، بحدٍّ أدنى ١٢ حرفًا. والكوكيز محصَّنة (Secure / SameSite Strict)، مع حمايةٍ من تزوير الطلبات (CSRF). معالجة الأخطاء آمنةٌ لا تُسرّب أيّ تفصيلٍ داخلي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الذكاء الاصطناعي ============ -->
+<section id="ai">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">GROUNDED AI ASSISTANT</span>
+      <h2>المساعد الذكي: اسأل بياناتك مباشرةً</h2>
+      <p class="lead">زرٌّ ذهبيٌّ عائمٌ في كلّ صفحة. تسأله بالعربية أو الإنجليزية، فيُجيب من بيانات مؤسّستك الحقيقيّة — لا من خيال.</p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="body">
+        <h3>كيف «يفكّر» المساعد؟</h3>
+        <p>الفارق الجوهري عن أيّ روبوت دردشةٍ عاديّ: هذا المساعد <b>مُؤسَّسٌ على البيانات (Grounded)</b>. لا يخترع أرقامًا، بل يفهم نيّة سؤالك، ثم يجمع الأرقام الفعليّة من قاعدة البيانات، ثم يصوغها جملةً.</p>
+        <div class="term">
+          <span class="en">Clearance-Scoped — مُقيَّدٌ بتصريحك</span><br/>
+          الأهمّ: <b>المساعد لا يرى إلا ما تراه أنت</b>. إجابته مُصفّاةٌ بدرجة تصريحك تمامًا كبقيّة النظام. فلن يكشف لك في الإجابة ما يحجبه عنك في الشاشات. الذكاء لا يكسر الأمن — بل يخضع له.
+        </div>
+        <ul class="check">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> «كم عدد الحوادث المفتوحة والأفراد؟» → أعدادٌ حقيقيّة فوريّة.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> «ما حالة الميزانية؟» → المرصود والمصروف والمتبقّي وعدد العقود.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> «أظهر التنبيهات النشطة» → قائمةٌ مرتّبةٌ بالأولوية.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> يعمل <b>دون اتصالٍ بأيّ خدمةٍ خارجية</b> — مناسبٌ للشبكات المعزولة الحسّاسة.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="preview">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div style="display:flex; gap:.5rem; align-items:center; margin-bottom:1rem;">
+            <span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#e6c757,#c9a227);display:grid;place-items:center;color:#1b1916;font-weight:700">✦</span>
+            <b style="font-family:'El Messiri',serif;color:#e6c757">المساعد الذكي</b>
+          </div>
+          <div style="background:#222220;border:1px solid #2c2a25;border-radius:12px;padding:.7rem .9rem;margin-bottom:.5rem;font-size:.85rem;border-inline-end:2px solid #c9a227;">
+            كم عدد الحوادث المفتوحة والأفراد؟
+          </div>
+          <div style="background:#1c1b19;border:1px solid #2c2a25;border-radius:12px;padding:.7rem .9rem;font-size:.85rem;color:#cfc6b3;line-height:1.9;">
+            ضمن نطاق تصريحك — الأفراد: <b style="color:#e6c757">٢٤٠</b>، الوثائق: <b style="color:#e6c757">٨٦</b>، الحوادث المفتوحة: <b style="color:#cf6a5b">٧</b>، المهامّ: <b style="color:#e6c757">١٩</b>.
+          </div>
+          <div style="margin-top:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+            <span style="font-size:.7rem;background:#222220;border:1px solid #2c2a25;border-radius:999px;padding:.25rem .6rem;color:#9b937f">✦ الموجز اليومي</span>
+            <span style="font-size:.7rem;background:#222220;border:1px solid #2c2a25;border-radius:999px;padding:.25rem .6rem;color:#9b937f">حالة الميزانية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="text-align:center; margin:3.5rem 0 1.5rem; font-size:1.3rem;">وأكثر من مجرّد إجابات</h3>
+    <div class="grid cols-3 reveal">
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3M20 16v-7"/></svg></div>
+        <h3>الموجز التنفيذي اليومي</h3>
+        <p>يولّد القائد ملخّصًا يوميًّا للوضع العام مع <b>توصيةٍ عمليّة</b> — كأنّ مستشارًا يقرأ لك الصورة كلّ صباح.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>كشف الشذوذ</h3>
+        <p>يراقب الأنماط ويُنبِّه تلقائيًّا عند ارتفاعٍ غير طبيعي — مثل <b>تضاعف محاولات الوصول المرفوضة</b>، وهو مؤشّرٌ أمنيٌّ مبكّر.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>التلخيص الفوري</h3>
+        <p>يأخذ نصًّا طويلًا ويستخرج جوهره في جُملٍ قليلة — مفيدٌ للتقارير والوثائق المطوّلة.</p>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center; color:var(--ink-faint); font-size:.9rem; margin-top:1.5rem;">
+      المنصّة مهيَّأةٌ معماريًّا لربط نموذج ذكاءٍ لغويٍّ كامل (LLM) يعمل محليًّا داخل الجهة عند الحاجة، دون تغيير بقيّة النظام.
+    </p>
+  </div>
+</section>
+
+<!-- ============ الخرائط ============ -->
+<section id="maps" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">GEOSPATIAL · GIS</span>
+      <h2>الخرائط: المؤسّسة على أرض الواقع</h2>
+      <p class="lead">نظامُ معلوماتٍ جغرافيٍّ كامل (GIS) يضع كلّ موقعٍ ومنشأةٍ ووحدةٍ على خريطةٍ حيّة — بصور أقمارٍ صناعيّة حقيقية.</p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="body">
+        <h3>خريطةٌ بصور أقمارٍ صناعيّة حقيقية</h3>
+        <p>الخريطة الرئيسية مبنيّةٌ بتقنية <span class="mono" style="color:var(--clay)">MapLibre GL</span> (محرّك خرائط احترافيّ مفتوح المصدر)، وتعرض صور أقمار <span class="mono" style="color:var(--clay)">Esri World Imagery</span> الصناعيّة الحقيقيّة للعراق — تكبير، تصغير، تنقّل، ومقياس مسافات.</p>
+        <p>كلُّ موقعٍ يظهر كعلامةٍ نابضةٍ <b>ملوّنةٍ بحسب تصنيفه الأمني</b>: أزرق للعام، ذهبي للمقيّد، كهرماني للسرّي، أحمر للسرّي للغاية — فتقرأ حسّاسيّة الموقع بلمحةٍ واحدة. والمواقع نفسها مُصفّاةٌ بتصريحك: لا تظهر لك مواقع فوق درجتك.</p>
+        <ul class="check">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> أنواع المواقع: منشأة · وحدة · أصل — مع تصفيةٍ فوريّة.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> إضافة وتعديل وحذف المواقع مباشرةً، وكلّ قراءةٍ تُدقَّق وتُسجَّل.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> خريطةٌ بديلةٌ لخريطة العراق <b>مرسومةٌ يدويًّا تعمل دون إنترنت</b> — للشبكات المعزولة.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="preview" style="padding:0; min-height:300px; display:grid; place-items:center; position:relative;">
+          <svg viewBox="0 0 320 280" style="width:100%; height:auto;">
+            <defs>
+              <radialGradient id="vig" cx="50%" cy="35%" r="75%">
+                <stop offset="0%" stop-color="#26241d"/><stop offset="100%" stop-color="#141310"/>
+              </radialGradient>
+              <linearGradient id="iq" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2a2620"/><stop offset="100%" stop-color="#1b1916"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="320" height="280" fill="url(#vig)"/>
+            <g stroke="rgba(201,162,39,.08)" stroke-width="1">
+              <line x1="60" y1="0" x2="60" y2="280"/><line x1="120" y1="0" x2="120" y2="280"/>
+              <line x1="180" y1="0" x2="180" y2="280"/><line x1="240" y1="0" x2="240" y2="280"/>
+              <line x1="0" y1="70" x2="320" y2="70"/><line x1="0" y1="140" x2="320" y2="140"/><line x1="0" y1="210" x2="320" y2="210"/>
+            </g>
+            <path d="M95 40 L150 55 L200 50 L235 95 L255 140 L215 175 L230 215 L185 240 L130 225 L100 185 L80 130 L70 80 Z"
+                  fill="url(#iq)" stroke="#c9a227" stroke-width="2" stroke-linejoin="round" filter="url(#glow)" opacity=".95"/>
+            <!-- علامات نابضة -->
+            <g>
+              <circle cx="140" cy="95" r="14" fill="#6fa8c7" opacity=".18"><animate attributeName="r" values="9;18;9" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;0;.28" dur="3s" repeatCount="indefinite"/></circle>
+              <circle cx="140" cy="95" r="5" fill="#6fa8c7" stroke="#16140d" stroke-width="1.5"/>
+            </g>
+            <g>
+              <circle cx="195" cy="150" r="14" fill="#c9a227" opacity=".18"><animate attributeName="r" values="9;18;9" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;0;.28" dur="3.4s" repeatCount="indefinite"/></circle>
+              <circle cx="195" cy="150" r="5" fill="#c9a227" stroke="#16140d" stroke-width="1.5"/>
+            </g>
+            <g>
+              <circle cx="160" cy="200" r="14" fill="#cf6a5b" opacity=".18"><animate attributeName="r" values="9;18;9" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;0;.28" dur="2.6s" repeatCount="indefinite"/></circle>
+              <circle cx="160" cy="200" r="5" fill="#cf6a5b" stroke="#16140d" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <span style="position:absolute; bottom:10px; inset-inline-start:12px; font-size:.7rem; color:#9b937f; font-family:'IBM Plex Mono',monospace;">Esri · MapLibre GL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ بوّابة المطوّرين ============ -->
+<section id="dev">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">DEVELOPER PORTAL</span>
+      <h2>بوّابة المطوّرين: النظام منفتحٌ للبناء فوقه</h2>
+      <p class="lead">صفحةٌ مرجعيّةٌ كاملةٌ توثّق كلّ «منفذٍ برمجيّ» (API) في النظام — تتيح ربط أنظمةٍ أخرى وبناء تطبيقاتٍ فوق المنصّة.</p>
+    </div>
+
+    <div class="term reveal">
+      <span class="en">API — Application Programming Interface</span><br/>
+      <b>المنفذ البرمجي:</b> الطريقة التي «تتكلّم» بها البرامج الأخرى مع نظامنا دون واجهةٍ بشريّة. بدلًا من أن يفتح موظّفٌ الشاشة ويقرأ، يستطيع برنامجٌ آخر أن يسأل النظام مباشرةً ويحصل على البيانات. بوّابة المطوّرين هي «دليل التعليمات» الرسميّ لهذه المنافذ.
+    </div>
+
+    <div class="table-wrap reveal" style="margin-top:1.8rem;">
+      <table>
+        <thead><tr><th>القسم</th><th>المنفذ</th><th>الوظيفة</th></tr></thead>
+        <tbody>
+          <tr><td>المصادقة والجلسات</td><td><span class="chip post">POST</span> <span class="mono">/api/auth/login</span></td><td>فتح جلسةٍ باسم المستخدم وكلمة المرور</td></tr>
+          <tr><td>المصادقة والجلسات</td><td><span class="chip post">POST</span> <span class="mono">/api/auth/mfa/setup</span></td><td>بدء تفعيل التحقّق الثنائي</td></tr>
+          <tr><td>اللوحة والبحث</td><td><span class="chip get">GET</span> <span class="mono">/api/dashboard/overview</span></td><td>مؤشّراتٌ مجمّعةٌ عبر كلّ الوحدات</td></tr>
+          <tr><td>اللوحة والبحث</td><td><span class="chip get">GET</span> <span class="mono">/api/search?q=</span></td><td>بحثٌ موحّدٌ يعبر كلّ الوحدات</td></tr>
+          <tr><td>خدمات الذكاء</td><td><span class="chip post">POST</span> <span class="mono">/api/ai/assistant</span></td><td>سؤال المساعد والحصول على إجابةٍ مؤسَّسة</td></tr>
+          <tr><td>سجلّ التدقيق</td><td><span class="chip get">GET</span> <span class="mono">/api/audit</span></td><td>سجلٌّ مرقَّمٌ قابلٌ للتصفية</td></tr>
+          <tr><td>أيّ وحدة (نموذج)</td><td><span class="chip get">GET</span> <span class="chip post">POST</span> <span class="chip patch">PATCH</span> <span class="chip del">DEL</span></td><td>قراءة وإنشاء وتعديل وحذف — بنفس النمط لكلّ الوحدات</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top:1.2rem; color:var(--ink-faint); font-size:.92rem;">
+      الألوان دلالاتٌ تقنيّة: <span class="chip get">GET</span> قراءة · <span class="chip post">POST</span> إنشاء · <span class="chip patch">PATCH</span> تعديل · <span class="chip del">DELETE</span> حذف. النمط نفسه يتكرّر في كلّ الوحدات الـ٢٥، فمن تعلّم واحدةً عرفها جميعًا.
+    </p>
+  </div>
+</section>
+
+<!-- ============ الملفّات والمسح ============ -->
+<section id="files" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">DOCUMENTS · OCR · IMPORT</span>
+      <h2>الملفّات والمسح والاستيراد</h2>
+      <p class="lead">المؤسّسة تتعامل مع ورقٍ وملفّاتٍ وجداول. هنا منظومةٌ كاملةٌ لإدخالها وقراءتها — بعضها يعمل داخل المتصفّح نفسه دون أن تغادر بياناتك الجهاز.</p>
+    </div>
+
+    <div class="grid cols-3 reveal">
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div>
+        <h3>رفع الملفّات بالسحب والإفلات</h3>
+        <p>اسحب الملفّ وأفلِته. كلُّ ملفٍّ <b>مُقيَّدٌ بتصريحٍ</b>، محميٌّ من الوصول غير المصرّح، وكلُّ رفعٍ أو تنزيلٍ أو حذفٍ يُسجَّل في التدقيق. حدّ ٢٥ ميغابايت لكلّ ملفّ.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
+        <h3>الماسح الضوئي الذكي (OCR)</h3>
+        <p>صوِّر فاتورةً، فيقرأ النظام نصّها ويستخرج حقولها تلقائيًّا — بتقنية <span class="mono" style="color:var(--clay)">Tesseract.js</span> التي تعمل <b>داخل متصفّحك تمامًا</b> دون إرسال الصورة لأيّ خادم. خصوصيّةٌ مطلقة.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v5H4zM4 13h16v7H4z"/><path d="M8 9v4"/></svg></div>
+        <h3>استيراد الجداول</h3>
+        <p>استورد ملفّات Excel وCSV، ويعالجها النظام في المتصفّح مع <b>معاينةٍ قبل الاعتماد</b> — فتنقل بياناتك القديمة دفعةً واحدةً بأمان.</p>
+      </div>
+    </div>
+
+    <div class="term reveal" style="margin-top:2rem;">
+      <span class="en">OCR — Optical Character Recognition</span><br/>
+      <b>التعرّف الضوئي على الحروف:</b> تحويل صورة المستند (التي «يراها» الحاسوب كبكسلات) إلى نصٍّ قابلٍ للبحث والتعديل. ميزتنا أنها تتمّ <b>محليًّا</b>، فلا تخرج وثائقك الحسّاسة من جهازك أبدًا — مثاليٌّ للبيئات المعزولة.
+    </div>
+  </div>
+</section>
+
+<!-- ============ اقتباس القوّة ============ -->
+<section>
+  <div class="container">
+    <div class="quote reveal">
+      <p>هذا ليس نظامًا اشتُرِيَ من الرفّ. إنه <span class="accent">بنيةٌ سياديّةٌ مصمّمةٌ من الصفر</span> — كلُّ صلاحيّةٍ مدروسة، وكلُّ حركةٍ مسجَّلة، وكلُّ معلومةٍ محروسةٌ بمستوى تصنيفها. أُنجِزَ في موجاتٍ منظَّمة، واختُبِر آليًّا في كلّ خطوة، ويعمل اليوم على الهواء.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ على الهواء ============ -->
+<section id="live" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">IN PRODUCTION · LIVE</span>
+      <h2>ليس عرضًا تقديميًّا — بل نظامٌ يعمل الآن</h2>
+      <p class="lead">المنصّة منشورةٌ ومتاحةٌ فعليًّا على الإنترنت، تعمل بكلّ مكوّناتها على خادمٍ حقيقي.</p>
+    </div>
+
+    <div class="grid cols-2 reveal">
+      <div class="card" style="display:flex; flex-direction:column; gap:.8rem;">
+        <span class="pill" style="align-self:flex-start;"><span class="led"></span> LIVE</span>
+        <h3 style="font-size:1.5rem;"><span class="mono" style="color:var(--gold-deep)">speedit-iq.com</span></h3>
+        <p>تعمل كامل المنصّة (الخادم + قاعدة البيانات + الذاكرة المؤقّتة + الواجهة) داخل حاويات Docker خلف بوّابةٍ آمنة بشهادة تشفير TLS، مع نسخٍ تجريبيّةٍ من المستخدمين بدرجات تصريحٍ مختلفة لتجربة الأمن مباشرة.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem; margin-bottom:1rem;">تجربة الفروق بنفسك</h3>
+        <div class="table-wrap" style="box-shadow:none; border-radius:12px;">
+          <table style="min-width:auto;">
+            <thead><tr><th>المستخدم</th><th>التصريح</th><th>ما يراه</th></tr></thead>
+            <tbody>
+              <tr><td>admin</td><td><span class="chip del" style="direction:rtl">٤ — كامل</span></td><td>كلّ الوحدات والبيانات</td></tr>
+              <tr><td>officer</td><td><span class="chip patch" style="direction:rtl">٣ — سري</span></td><td>أغلب الوحدات</td></tr>
+              <tr><td>analyst</td><td><span class="chip gate" style="direction:rtl">٢ — مقيّد</span></td><td>وثائق مقفلة جزئيًّا 🔒</td></tr>
+              <tr><td>hr1</td><td><span class="chip get" style="direction:rtl">٢ — موارد</span></td><td>٣ وحدات فقط، الباقي مقفل</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ التذييل ============ -->
+<footer>
+  <div class="container">
+    <div>
+      <div class="brand" style="font-family:'El Messiri',serif; font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:.5rem; margin-bottom:.4rem;">
+        <span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-deep))"></span>
+        منصّة الإدارة المؤسسية المتكاملة
+      </div>
+      <p style="margin:0; font-size:.92rem; color:var(--ink-faint);">نظام تشغيلٍ مؤسسيٌّ سياديّ · ثنائيّ اللغة · مصمَّمٌ بمعايير أمنيّة صارمة</p>
+    </div>
+    <div class="stack-badges">
+      <span>Django</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TypeScript</span><span>MapLibre</span><span>Docker</span><span>RFC 6238</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
