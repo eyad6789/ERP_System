@@ -34,3 +34,12 @@ frontend/coverage/
 .idea/
 .vscode/
 *.swp
+
+# safety net: secrets, local data, deps, build noise
+!.env.*.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.playwright-mcp/
+.waraq-uploads/
+*.zip
